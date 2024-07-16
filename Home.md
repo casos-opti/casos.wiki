@@ -3,3 +3,19 @@ Welcome to the CaΣoS wiki! Here you'll find information about polynomial optimi
 ### About CaΣoS
 
 CaΣoS aims to bring nonlinear optimization into sum-of-squares programming as well as facilitate the integration of pre-computed polynomials into optimal control solutions. CaΣoS is developed by researchers at the Institute of Flight Mechanics and Control of the University of Stuttgart and distributed open-source under the GPL-3.0 license.
+
+### Getting Started
+
+The following requirements need to be met in order to use all functionalities of CaΣoS:
+1. Download [CasADi v3.6.x](https://web.casadi.org/get/#body-36) and add it to your Matlab path.
+2. Download and install at least one solver for semidefinite (conic) programs, and add the solver(s) to the Matlab Path.
+
+   - Currently supported are [Mosek](https://www.mosek.com/downloads/) (v10.1), [SCS](https://www.cvxgrp.org/scs/install/matlab.html#matlab-install) (v3.2.4), and [SeDuMi](https://sedumi.ie.lehigh.edu/?page_id=58) (v1.3).
+   - **Note:** Mosek requires a separate license. [Academic Licenses](https://www.mosek.com/products/academic-licenses/) are available.
+
+3. Add the CaΣoS root folder (the one that contains the directory `+casos`) to your Matlab path.
+
+> [!IMPORTANT]
+> CaΣoS requires CasADi version 3.6.0 or newer.
+
+You can check if CaΣoS is ready to go by running the install script in `utils/install.m`.
