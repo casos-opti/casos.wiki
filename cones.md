@@ -171,7 +171,7 @@ sdp.g = [
     [x(5); x(6);x(3)];
 ];
 
-% conic constraints
+% cones
 opts.Kc = struct('lin', 1, 'lor', 3, 'rot', 3);
 opts.Kx = struct('lin', 6);
 
