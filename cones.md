@@ -1,4 +1,4 @@
-# Cones
+# Cone
 
 We call the set $K \subseteq \mathbb{R}^n$ *convex cone* if
 
@@ -26,7 +26,7 @@ figure of a cone in three variables:
 ## Rotated Quadratic Cones
 The $n$-dimensional rotated quadratic cone is defined as
 $$
-\mathcal{Q}_{rot}^n = \left\{  x \in \mathbb{R}^n \mid 2x_1x_2 \geq x_3^2 + \dots + x_n^2 ,~ x_1,x_2 \geq 0 \right\}.
+\mathcal{Q}_{\text{rot}}^n = \left\{  x \in \mathbb{R}^n \mid 2x_1x_2 \geq x_3^2 + \dots + x_n^2 ,~ x_1,x_2 \geq 0 \right\}.
 $$
 
 # Conic modeling
@@ -65,3 +65,125 @@ as
 $$
 (c_2, x) \in \mathcal{Q}^{n+1}.
 $$
+
+
+
+## Cones in CaΣoS
+
+### Example
+Consider Problem *[CQ01](https://docs.mosek.com/latest/toolbox/tutorial-cqo-shared.html#example-cqo1)* from the Mosek Documentation:
+
+$$
+\begin{align*}
+\text{minimize} \quad & x_4 + x_5 + x_6 \\
+\text{subject to} \quad & x_1 + x_2 + 2x_3 = 1, \\
+& x_1, x_2, x_3, x_5, x_6 \geq 0, \\
+& x_4 \geq \sqrt{x_1^2 + x_2^2}, \\
+& 2x_5 x_6 \geq x_3^2
+\end{align*}
+$$
+
+which can be solved with CaΣoS using the High-level interface (`sdpsol`).
+
+We start off by defining $x\in \mathbb{R}^6$ as a CasADi symbolic variables with 
+```matlab
+x = casadi.SX.sym('x',6);
+sdp.x = x;
+```
+
+Now we can define the cost function with
+```matlab
+sdp.f = x(4) + x(5) +x (6);
+```
+
+All constraints now need to be defined in a vector:
+
+```matlab
+sdp.g = [
+    x(1) + x(2) + 2*x(3); % linear constraints come first
+    [x(4); x(1); x(2)]; % In quadratic cone
+    [x(5); x(6); x(3)]; % In rotated quadratic cone
+]
+```
+where we need to define linear constraints first. Note that the right hand side of the linear constraint needs to be added using bounds:
+```matlab
+lbg = 1;
+ubg = 1;
+```
+
+The second row in `sdp.g` stems from 
+$$
+x_4 \geq \sqrt{x_1^2 + x_2^2}.
+$$
+This can be rewritten as a conic constraint
+$$
+\begin{bmatrix}
+x_4 \\ x_1 \\ x_2
+\end{bmatrix} \in \mathbb{Q}^3
+$$
+i.e. the $3$-dimensional quadratic cone. The order of the variables is crucial.
+
+The third row describes the constraint
+$$
+2x_5 x_6 \geq x_3^2
+$$
+
+Since $x_5, x_6 \geq 0$, we can use the definition of the rotated quadratic cone to rewrite the constraint to
+$$
+\begin{bmatrix}
+x_5 \\ x_6 \\ x_3
+\end{bmatrix} \in \mathcal{Q}^3_{\text{rot}}.
+$$
+
+Finally, we need to tell CaΣoS for each column of `sdp.g` which cone should be used. 
+```
+opts.Kc = struct('lin', 1, 'lor', 3, 'rot', 3);
+```
+
+Additionally, we need to define linear bounds to the decision variable
+```matlab
+opts.Kx = struct('lin', 6);
+lbx = [0;0;0;-inf;0;0];
+ubx = inf(6, 1);
+```
+ which now allows us to define the solver and obtain the solution
+ ```matlab
+% solver
+S = casos.sdpsol('S','mosek',sdp,opts)
+
+% solution
+sol = S('lbx',lbx,'ubx',ubx,'lbg',lbg,'ubg',ubg);
+ ```
+
+ 
+ Complete code:
+ ```matlab
+% example see 
+% https://docs.mosek.com/latest/toolbox/tutorial-cqo-shared.html
+
+x = casadi.SX.sym('x',6);
+
+sdp.x = x;
+sdp.f = x(4) + x(5) +x (6);
+sdp.g = [
+    x(1) + x(2) + 2*x(3);
+    [x(4); x(1);x(2)];
+    [x(5); x(6);x(3)];
+];
+
+% conic constraints
+opts.Kc = struct('lin', 1, 'lor', 3, 'rot', 3);
+opts.Kx = struct('lin', 6);
+
+% solver
+S = casos.sdpsol('S','mosek',sdp,opts)
+
+% bounds
+lbx = [0;0;0;-inf;0;0];
+ubx = inf(6, 1);
+lbg = 1;
+ubg = 1;
+
+% solution
+sol = S('lbx',lbx,'ubx',ubx,'lbg',lbg,'ubg',ubg);
+ ```
