@@ -135,11 +135,11 @@ ubx = inf(3,1); % upper bound
 opts.Kx = struct('lin', [3], 'psd', [3]);
 
 % Cost and constraints
-sdp.f = trace(A*x_bar) + x(1); % cost
-
 A = [2 1 0; 1 2 1; 0 1 2];
 B = eye(3);
 C = ones(3, 3);
+
+sdp.f = trace(A*x_bar) + x(1); % cost
 
 % constraints
 sdp.g = [
