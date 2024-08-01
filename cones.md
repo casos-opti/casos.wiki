@@ -3,7 +3,7 @@
 We call the set $K \subseteq \mathbb{R}^n$ *convex cone* if
 
 - $x+y \in K$ for every $x,y \in K$ holds
-- $x \in K$ for every $\lambda \geq 0$ and $x \in K$
+- $\lambda x \in K$ for every $\lambda \geq 0$ and $x \in K$
 
 This notion is actually surprisingly versatile. The most simple examples of convex cones are linear subspaces of $\mathbb{R}^n$ as they appear in linear programming and even the positive orthant $\mathbb{R}^n_{\geq0}$.
 
@@ -93,7 +93,7 @@ sdp.x = x;
 
 Now we can define the cost function with
 ```matlab
-sdp.f = x(4) + x(5) +x (6);
+sdp.f = x(4) + x(5) + x(6);
 ```
 
 All constraints now need to be defined in a vector:
