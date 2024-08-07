@@ -19,3 +19,41 @@ The following requirements need to be met in order to use all functionalities of
 > CaΣoS requires CasADi version 3.6.0 or newer.
 
 You can check if CaΣoS is ready to go by running the install script in `utils/install.m`.
+
+### Examples
+
+#### Nonnegativity of scalar polynomial
+With polynomial optimization, CaΣoS can find minima of polynomial functions such as 
+
+$$
+f(x) = x^4 + 10x
+$$
+
+with the following code:
+
+```matlab
+% Polynomial optimization.
+
+% indeterminate variable
+x = casos.Indeterminates('x');
+% some polynomial
+f = x^4 + 10*x;
+% scalar decision variable
+g = casos.PS.sym('g');
+
+% define SOS problem:
+%   min g s.t. (f + g) is SOS
+sos = struct('x',g,'f',g,'g',f+g);
+% constraint is scalar SOS cone
+opts = struct('Kc',struct('sos',1));
+
+% solve by relaxation to SDP
+S = casos.sossol('S','sedumi',sos,opts);
+% evaluate
+sol = S();
+
+fprintf('Minimum is %g.\n', full(sol.f))
+```
+
+#### Quasiconvex sum-of-squares programming
+TODO: add example (ROA)
