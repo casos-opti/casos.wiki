@@ -21,7 +21,7 @@ One such first order cone is visualized in the following figure:
 The general $n$-dimensional quadratic cone is defined as the set
 
 $$
-\mathcal{Q}^n = \left\{  x \in \mathbb{R}^n \mid x_1 \leq \sqrt{x_2^2+x_3^2 + \dots + x_n^2 } \right\}.
+\mathcal{Q}^n = \left\{  x \in \mathbb{R}^n \mid x_1 \geq \sqrt{x_2^2+x_3^2 + \dots + x_n^2 } \right\}.
 $$
 
 In three dimensions, the Second Order Cone (SOC) resembles an ice cream cone as can be seen in the following
