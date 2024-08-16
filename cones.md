@@ -39,13 +39,37 @@ $$
 ## Matrix Cones
 
 ### Cone of Positive Semidefinite Matrices
-TODO
+
+One concept that is particularly important to semidefinite programming is the convex cone of all symmetric positive semidefinite matrices defined as
+
+$$
+\mathcal{S}^n_+ = \left\{ A \in \mathbb{R}^{n \times n} \mid \, A = A^{\top}, \, x^{\top} A x \geq 0 \, \text{ for all } x \in \mathbb{R}^n \right\}
+$$
+
+Consider for example the matrix $M\in\mathbb{S}^2$
+$$
+M = \begin{bmatrix}x && y \\ y && z\end{bmatrix}
+$$
+which is positive semidefinite for values of $x,y$ and $z$ that lie in the following cone:
+![cone of semidefinite symmetric matrices in R^2](figures/semidefinite-matrix-cone.png)
+
+The set of semidefinite matrices is an open convex set, while the set of positive semi-definite is a closed convex set.
+
+
+### Diagonal Dominant Cone
+
+### Scaled Diagonal Dominant Cone
+
 ## Polynomial Cones
-TODO
+
 ### Cone of Sum of Squares Polynomials
 
+### DSOS
+
+### SDSOS
+
 ## Conic modeling
-We can use the conic framework to rewrite several typical convex sets in terms of conic quadratic formulations
+We can use the conic framework to rewrite several typical convex sets in terms of conic quadratic formulations. Here are some examples:
 
 ### Absolute values
 For a constraint
