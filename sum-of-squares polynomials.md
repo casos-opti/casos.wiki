@@ -1,0 +1,49 @@
+# Sum-of-squares polynomials
+
+## Definition
+The problem of determining whether a general function is nonnegative, i.e., whether
+
+$$
+F(x_1, \dots, x_n) \geq 0 \quad \text{for all} \quad x_1, \dots, x_n \in \mathbb{R},
+$$
+
+is a fundamental question in mathematics with wide-ranging applications across various fields. As Parrilo discusses in his influential work [1], this problem is crucial for many theoretical and practical purposes.
+
+To approach the problem, we reduce the problem formulation to polynomial functions, that is
+$$
+p(x)=\sum\limits_{\alpha} c_{\alpha}x^{\alpha}=\sum\limits_{\alpha} c_{\alpha}x_{1}^{\alpha_{1}}x_{2}^{\alpha_{2}}\dots x_{n}^{\alpha_{n}}
+$$
+
+as described in detail in [[polynomials]]. We write 
+$$p(x) \in \mathbb{R}[x].$$
+
+One potential method to establish the nonnegativity of such a polynomial is to demonstrate that it can be decomposed into a sum of squares. In other words,
+$$p(x) = \sum\limits_{i}f_{i}(x)^{2}$$
+where each $f_i(x)$ is a polynomial.  
+If such a decomposition exists, we refer to $p(x)$ as a *sum-of-squares polynomial*, and we denote this by writing
+$$
+p(x) \in \Sigma[x].
+$$
+
+> [!NOTE] Existence of SOS Decompositions
+> Hilbert showed that not every nonnegative polynomial can be decomposed into an SOS polynomial. This however does not stop us from trying to find them.
+
+## Relationship to SDP
+Consider a polynomial $p(x) \in \Sigma[x]$ of degree $2d$. Using the *Gram matrix method* we express it as a quadratic form
+
+$$
+p(x) = z^{\top}Qz \quad z = [1, x_1, x_2, \dots, x_n, x_1x_2, \dots, x_n^d]
+$$
+
+in all the monomials of degree less than or equal to $d$ as described in [1]. For example, for a polynomial of degree $2d=4$ we introduce the monomial vector
+$$z = \begin{bmatrix}1 && x_{1} && x_{2} && x_{1}^{2} && x_{1}x_{2} && x_{2}^{2}\end{bmatrix}^{\top}.$$
+Furthermore, $Q \in \mathcal{S}^n$ is a symmetric matrix. If $Q$ is positive semidefinite ($Q  \succcurlyeq 0$), then the polynomial $p(x)$ is nonnegative.
+
+TODO
+- coefficients need to be compared -> examples
+- hyperplane
+- obtaining an SDP
+
+---
+
+[1] P. A. Parrilo, “Semidefinite programming relaxations for semialgebraic problems,” Mathematical Programming, vol. 96, no. 2, pp. 293–320, May 2003, doi: 10.1007/s10107-003-0387-5.
