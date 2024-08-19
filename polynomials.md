@@ -96,14 +96,17 @@ casos.Indeterminates('x','y',...)
 ```
 creates a tupel of `n` indeterminate variables; in the second case, `n` corresponds to the number of arguments.
 
-Tupels of indeterminate variables can be converted into polynomials that correspond to vectors of indeterminate variables, and vice-versa. Moreover, indeterminate variables can be used in algebraic expressions to define polynomials with constant or symbolic coefficients, e.g.,
+Tupels of indeterminate variables can be converted into polynomials that correspond to vectors of indeterminate variables, and vice-versa. 
+
+### Polynomial expressions
+Moreover, indeterminate variables can be used in algebraic expressions to define polynomials with constant or symbolic coefficients, e.g.,
 ```
 f = [-x(2); x(1) + (x(1)^2 - 1)*x(2)]
 u = K*x
 ```
 if `x` is a tuple of indeterminate variables and `K` is a double, `casadi.DM`, or `casadi.SX` matrix of suitable dimensions.
 
-### Example
+#### Example
 We define
 $$
 A = \begin{bmatrix}
