@@ -41,12 +41,13 @@ Common reasons for infeasibility of the first $\beta$-step:
 ## Infeasibility Inspection
 It is quite common to encounter the situation where a SOS problem is/becomes infeasible. In this situation it is desireable to find the cause of the infeasibility. Assume a problem with several (non-convex) constraints. One method to identify the responsible constraint(s) for infeasibility one could simply compute the projection for each constraint to the SOS cone to identify the constraints with the largest distance. In other words, we compute the constraint violation.
 This might help to identify the constraint(s) that cause the overall problem to fail. Such a projection (for one constraint) reads
-\[
+
+$$
 \begin{aligned}
     d^* = \min_{s} \quad & ||s - g(\hat x)||_2 \\
      \text{s.t.} \quad & s \in \Sigma[x]
 \end{aligned}
-\]
+$$
 
 where $g(\hat x)$ represents the nonlinear constraint functions evaluated at $\hat x$ which is the current (infeasible) solution and $d^*$ is the minimum distance to the SOS cone. The multiplier $s$ has the same grambasis as the constraint. 
 
@@ -58,12 +59,12 @@ After adjusting the problem one can re-compute the problem.
 
 ## Generating an Initial Guess
 In some situation it might be necessary to generate a feasible initial guess for the used polynomials. In this situation one could formulate a nonlinear SOS problem that tries to minimizes the constraint violation. We can modify the above outline projection to 
-\[
+$$
     \begin{aligned}
          &\min_{s, x_r \in \Sigma} \quad & ||s - g_n(x_r)||_2 \\
         &   \text{s.t.} \quad & s, x_r, g_l\in \Sigma 
     \end{aligned}
-\]
+$$
 where $s$ is a SOS multiplier, $g_n$ and $g_l$ stand for the nonlinear and linear constraint respectively and $x_r$ are the sought decision variables. 
 
 In simple terms, the above optimization seeks for a solution that lies on the constraint manifold, i.e., a feasible solution that fulfills all (SOS) constraints. The above problem is nonlinear and hence techniques such as sequential SOS (with quadratic cost) must be applied. It should be noted that if a feasible solution can be found, this one might be very conservative and not as desired. For example, if one seeks for a Lyapunov function, the provided solution might be very small. 
