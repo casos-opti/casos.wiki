@@ -57,11 +57,10 @@ q_{13} & q_{23} & q_{33}
 &= q_{11}x^4 + q_{22}y^4 + (q_{33} + 2q_{12})x^2y^2 + 2q_{13}x^3y + 2q_{23}xy^3
 \end{align*}
 $$
-and compare coefficients to obtain the solutions
+and compare coefficients to obtain
 $$q_{11}=2, \quad q_{22}=5, \quad q_{33}+2q_{12}=-1,\quad 2q_{13}=2, \quad 2q_{23}=0.$$
 
-As we can see, the solution describes an affine subspace (hyperplane).
-Furthermore, we require $Q$ to be positive semidefinite, i.e. $z^{\top}Qz\geq0$. As shown in [[cones]], $Q$ must lie in the cone of positive semidefinite matrices.
+As we can see, the solution defines an affine subspace, or hyperplane. Additionally, we require \( Q \) to be positive semidefinite, meaning \( z^{\top}Qz \geq 0 \). As demonstrated in [[cones]], \( Q \) must therefore reside within the cone of positive semidefinite matrices.
 
 ## Relationship to SDP
 The solutions we seek are found at the intersection of a hyperplane with the cone of positive semidefinite matrices. This is precisely the type of problem that semidefinite programming is designed to solve.
