@@ -9,7 +9,7 @@ $$
 
 is a fundamental question in mathematics with wide-ranging applications across various fields. As Parrilo discusses in his influential work [1], this problem is crucial for many theoretical and practical purposes.
 
-To approach the problem, we reduce the problem formulation to polynomial functions, that is
+To approach the problem, we reduce the formulation to polynomial functions, that is
 $$
 p(x)=\sum\limits_{\alpha} c_{\alpha}x^{\alpha}=\sum\limits_{\alpha} c_{\alpha}x_{1}^{\alpha_{1}}x_{2}^{\alpha_{2}}\dots x_{n}^{\alpha_{n}}
 $$
