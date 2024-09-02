@@ -55,9 +55,22 @@ which is positive semidefinite for values of $x,y$ and $z$ that lie in the follo
 
 The set of semidefinite matrices is an open convex set, while the set of positive semi-definite is a closed convex set.
 
+### Diagonal Dominant Cone
+TODO
+
+### Scaled Diagonal Dominant Cone
+TODO
+
 ## Polynomial Cones
+TODO
 
 ### Cone of Sum of Squares Polynomials
+
+### DSOS
+TODO
+
+### SDSOS
+TODO
 
 ## Conic modeling
 We can use the conic framework to rewrite several typical convex sets in terms of conic quadratic formulations. Here are some examples:
