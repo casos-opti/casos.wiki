@@ -39,8 +39,6 @@ in all the monomials of degree less than or equal to $d$ as described in [1]. Fo
 $$z = \begin{bmatrix}1 && x_{1} && x_{2} && x_{1}^{2} && x_{1}x_{2} && x_{2}^{2}\end{bmatrix}^{\top}.$$
 Furthermore, $Q \in \mathcal{S}^n$ is a symmetric matrix. If $Q$ is positive semidefinite ($Q  \succcurlyeq 0$), then the polynomial $p(x)$ is nonnegative.
 
-
-### Example
 Consider for example
 $$F(x) = 2x^{4} +2x^{3}y -x^{2}y^{2}+5y^{4}$$
 for which we want to prove nonnegativity. We introduce
@@ -60,15 +58,29 @@ $$
 and compare coefficients to obtain
 $$q_{11}=2, \quad q_{22}=5, \quad q_{33}+2q_{12}=-1,\quad 2q_{13}=2, \quad 2q_{23}=0.$$
 
-As we can see, the solution defines an affine subspace, or hyperplane. Additionally, we require \( Q \) to be positive semidefinite, meaning \( z^{\top}Qz \geq 0 \). As demonstrated in [[cones]], \( Q \) must therefore reside within the cone of positive semidefinite matrices.
+As we can see, the solution defines an affine subspace, or hyperplane. Additionally, we require $Q$ to be positive semidefinite, meaning $z^{\top}Qz \geq 0$. As demonstrated in [[cones]],  $Q$ must therefore reside within the cone of positive semidefinite matrices.
 
 ## Relationship to SDP
+
 The solutions we seek are found at the intersection of a hyperplane with the cone of positive semidefinite matrices. This is precisely the type of problem that semidefinite programming is designed to solve.
 
+A semidefinite program is formulated as follows:
+$$
+\begin{align*}
+\text{minimize} \quad & c^T x \\
+\text{subject to} \quad & x_1 F_1 + \cdots + x_n F_n + G \preceq 0, \\
+& Ax = b.
+\end{align*}
+$$
+
+The second constraint represents a linear matrix inequality, which allows us to enforce the condition $Q \succeq 0$, while the equation $Ax = b$ defines a hyperplane.
+
+## Dual Cone
 TODO
-- coefficients need to be compared -> examples
-- hyperplane
-- obtaining an SDP
+
+## Positivstellensatz
+
+TODO
 
 ---
 
