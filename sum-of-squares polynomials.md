@@ -28,7 +28,7 @@ $$
 > [!NOTE] Existence of SOS Decompositions
 > Hilbert showed that not every nonnegative polynomial can be decomposed into an SOS polynomial. This however does not stop us from trying to find them.
 
-## Relationship to SDP
+## Gram Matrix Method
 Consider a polynomial $p(x) \in \Sigma[x]$ of degree $2d$. Using the *Gram matrix method* we express it as a quadratic form
 
 $$
@@ -38,6 +38,33 @@ $$
 in all the monomials of degree less than or equal to $d$ as described in [1]. For example, for a polynomial of degree $2d=4$ we introduce the monomial vector
 $$z = \begin{bmatrix}1 && x_{1} && x_{2} && x_{1}^{2} && x_{1}x_{2} && x_{2}^{2}\end{bmatrix}^{\top}.$$
 Furthermore, $Q \in \mathcal{S}^n$ is a symmetric matrix. If $Q$ is positive semidefinite ($Q  \succcurlyeq 0$), then the polynomial $p(x)$ is nonnegative.
+
+
+### Example
+Consider for example
+$$F(x) = 2x^{4} +2x^{3}y -x^{2}y^{2}+5y^{4}$$
+for which we want to prove nonnegativity. We introduce
+$$
+\begin{align*}
+f(x) &= z^\top Q z \\
+&= \begin{bmatrix} x^2 \\ y^2 \\ xy \end{bmatrix}^\top
+\begin{bmatrix}
+q_{11} & q_{12} & q_{13} \\
+q_{12} & q_{22} & q_{23} \\
+q_{13} & q_{23} & q_{33}
+\end{bmatrix}
+\begin{bmatrix} x^2 \\ y^2 \\ xy \end{bmatrix} \\
+&= q_{11}x^4 + q_{22}y^4 + (q_{33} + 2q_{12})x^2y^2 + 2q_{13}x^3y + 2q_{23}xy^3
+\end{align*}
+$$
+and compare coefficients to obtain the solutions
+$$q_{11}=2, \quad q_{22}=5, \quad q_{33}+2q_{12}=-1,\quad 2q_{13}=2, \quad 2q_{23}=0.$$
+
+As we can see, the solution describes an affine subspace (hyperplane).
+Furthermore, we require $Q$ to be positive semidefinite, i.e. $z^{\top}Qz\geq0$. As shown in [[cones]], $Q$ must lie in the cone of positive semidefinite matrices.
+
+## Relationship to SDP
+The solutions we seek are found at the intersection of a hyperplane with the cone of positive semidefinite matrices. This is precisely the type of problem that semidefinite programming is designed to solve.
 
 TODO
 - coefficients need to be compared -> examples
