@@ -40,7 +40,7 @@ $$
 
 ### Cone of Positive Semidefinite Matrices
 
-One concept that is particularly important to semidefinite programming is the convex cone of all symmetric positive semidefinite matrices defined as
+One concept that is particularly important to semidefinite programming is the convex cone of all symmetric positive semidefinite matrices (psd) defined as
 
 $$
 \mathcal{S}^n_+ = \left\{ A \in \mathbb{R}^{n \times n} \mid \, A = A^{\top}, \, x^{\top} A x \geq 0 \, \text{ for all } x \in \mathbb{R}^n \right\}
@@ -56,21 +56,59 @@ which is positive semidefinite for values of $x,y$ and $z$ that lie in the follo
 The set of semidefinite matrices is an open convex set, while the set of positive semi-definite is a closed convex set.
 
 ### Diagonal Dominant Cone
-TODO
+
+A symmetric matrix $A=(a_{ij})$ is diagonally dominant (dd) if 
+$$
+\forall i: a_{ii} \geq \sum_{j\neq i} |a_{ij}|
+$$
+
+We denote the set of all diagonally dominant matrices as $\mathcal{DD}^n$.
 
 ### Scaled Diagonal Dominant Cone
-TODO
+
+A symmetric matrix $A=(a_{ij})$ is scaled diagonally dominant (sdd) if there exists a diagonal matrix $D$, with positive diagonal entries, such that $DAD$ is diagonally dominant.
+
+We denote the set of all scaled diagonally dominant matrices as $\mathcal{SDD}^n$.
+
+> [!NOTE]  
+A relevant inclusion relationship between the cones of positive semidefinite matrices, diagonally dominant matrices, and scaled diagonally dominant matrices is
+>$$
+ \mathcal{DD}^n \subseteq \mathcal{SDD}^n  \subseteq\mathcal{S}^n_+
+$$
+
 
 ## Polynomial Cones
 TODO
 
 ### Cone of Sum of Squares Polynomials
 
+A multivariate polynomial $p(x)$ is called sum of squares (SOS) iff it admits a representation as
+$$
+p(x) = \sum_{i=1}^m q_i(x)^2
+$$
+where $q_i(x)$ are polynomials. 
+
+Equivalently, a polynomial $p(x)$ is SOS if it can be written as
+$$
+p(x) = [x]_d^{\top} Q [x]_d
+$$
+where $Q$ is a positive semidefinite matrix and $[x]_d$ is the vector of all monomials of degree at most $d$.
+
+
 ### DSOS
-TODO
+
+A polynomial $p(x)$ is called diagonally sum of squares (DSOS) iff it admits a representation as
+$$
+p(x) = [x]_d^{\top} Q [x]_d
+$$
+where $Q$ is a diagonally dominat matrix and $[x]_d$ is the vector of all monomials of degree at most $d$.
 
 ### SDSOS
-TODO
+A polynomial $p(x)$ is called scaled diagonally sum of squares (SDSOS) iff it admits a representation as
+$$
+p(x) = [x]_d^{\top} Q [x]_d
+$$
+where $Q$ is a scaled diagonally dominat matrix and $[x]_d$ is the vector of all monomials of degree at most $d$.
 
 ## Conic modeling
 We can use the conic framework to rewrite several typical convex sets in terms of conic quadratic formulations. Here are some examples:
