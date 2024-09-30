@@ -1,21 +1,37 @@
 # Convex Optimization
 
+*This page is under construction*
+
 ## Definition
+
+#TODO
 
 ## Convex sum-of-squares
 
+#TODO
+
 ### Problem formulation
+
+#TODO
 
 ### Relaxation to SDP
 
+#TODO
+
 ## Conic problems
+
+#TODO
 
 ### High level formulation
 Add sdpsol definition here. Remark: example at the end
 
 ### Low-level formulation
 
+#TODO
+
 ## Examples in CaΣoS
+
+#TODO
 
 ### Semidefinite Program
 Consider [Example 6.7.1](https://docs.mosek.com/latest/toolbox/tutorial-sdo-shared.html#example-sdo1) from the Mosek documentation.
