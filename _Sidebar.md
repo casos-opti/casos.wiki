@@ -1,2 +1,7 @@
 * [1. Home](https://github.com/iFR-ACSO/casos/wiki/1.-Home)
-  * [[About CaΣoS](https://github.com/iFR-ACSO/casos/wiki/1.-Home#about-ca%CF%83os)
+  * [About CaΣoS](https://github.com/iFR-ACSO/casos/wiki/1.-Home#about-ca%CF%83os)
+  * [Examples](https://github.com/iFR-ACSO/casos/wiki/1.-Home#examples)
+* [2. Polynomials](https://github.com/iFR-ACSO/casos/wiki/2.-Polynomials)
+  * [Indeterminate variables](https://github.com/iFR-ACSO/casos/wiki/2.-Polynomials#indeterminate-variables)
+  * [Polynomials in CaΣoS](https://github.com/iFR-ACSO/casos/wiki/2.-Polynomials#polynomials-in-ca%CF%83os)
+  * [Example](https://github.com/iFR-ACSO/casos/wiki/2.-Polynomials#example)
