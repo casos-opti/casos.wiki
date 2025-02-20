@@ -23,13 +23,14 @@ You can check if CaΣoS is ready to go by running the install script in `utils/i
 ## Examples
 
 ### Nonnegativity of scalar polynomial
-With polynomial optimization, CaΣoS can find minima of polynomial functions such as 
+With `sossol`, CaΣoS can verify nonnegativity of a polynomial. Consider for example
 
 $$
-f(x) = x^4 + 10x
+f(x) = x^4 + 10x.
 $$
 
-with the following code:
+For which $\gamma>0$ is $f(x)+\gamma$ nonnegative?
+This can be checked using polynomial optimization:
 
 ```matlab
 % Polynomial optimization.
