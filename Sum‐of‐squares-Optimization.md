@@ -39,7 +39,7 @@ where $t$ enters affinely into $G = (G_\mathrm{l}, G_\mathrm{c})$ and $G(t, \xi,
 ```
 S = casos.qcsossol('S','bisection',struct('x',xi,'f',±t,'g',G,'p',pi),opts)
 ```
-initializes the quasiconvex SOS solver named `'S'` by bisection over convex sum-of-squares optimization problems. The options structure `opts` includes optional fields `opts.Kx` and `opts.Kc` describing $\mathcal K_x$ and $\mathcal K_c$, respectively. See [Polynomial cones](../Cones#polynomial-cones) for details.
+initializes the quasiconvex SOS solver named `'S'` by bisection over convex sum-of-squares optimization problems. The options structure `opts` includes optional fields `opts.Kx` and `opts.Kc` describing $\mathcal K_x$ and $\mathcal K_c$, respectively. See [Polynomial cones](/Cones#polynomial-cones) for details.
 
 # References
 
