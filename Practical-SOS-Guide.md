@@ -6,27 +6,27 @@ In this section we provide some commonly used solution methods found in the SOS 
 ## Coordinate Descent 
 One may encounter bilinear, non-convex problems. To deal with such problem a commonly used strategy is to make use of coordinate descent. Thereby, one has to solve several convex optimization problems in an alternating fashion, by fixing one of the bilinear terms first and solve for the other one. In the next optimization, the previously fixed term becomes now a decision variable and the other is fixed. This scheme is repeated until, e.g. a maximum number of iterations is reached or a subproblem becomes infeasible.
 
-## Biscetion
-Another commonly technique is performing a bisection for quasi-convex problem. Such problems occur if a linear cost function also appears in a bilinear constraint. Thereby, the problem is convexified by fixing the cost via bisection in each step. The bisection interval is further shrunk until e.g. a minimum threshhold is reached. Bisection can be used for both minimization or maximization of, for example, increasing the sublevel set of a Lyapunov function.
+## Bisection
+Another commonly technique is performing a bisection for quasi-convex problem. Such problems occur if a linear cost function also appears in a bilinear constraint. Thereby, the problem is convexified by fixing the cost via bisection in each step. The bisection interval is further shrunk until e.g. a minimum threshold is reached. Bisection can be used for both minimization or maximization of, for example, increasing the sublevel set of a Lyapunov function.
 
 Sometimes, coordinate descent and bisection are combined, as described next.
 
 ### $V$-s-iteration
-One prominent example of using a coordinate descent in combination with bisections is the $V$-s-iteration scheme. In an alternating fashion one solves for the s-multiplier first and then for the Lyapunv function $V$, to compute the largest possible inner-estimation of the region-of-attraction. More precisly, the name should be $\gamma$-$\beta$-$V$ iteration. $\gamma$ and $\beta$ are sought first by two separate biscetions. In the last step one seeks for the Lyapunov function $V$.
+One prominent example of using a coordinate descent in combination with bisections is the $V$-s-iteration scheme. In an alternating fashion one solves for the $s$-multiplier first and then for the Lyapunov function $V$, to compute the largest possible inner estimation of the region of attraction. More precisely, the name should be $\gamma$-$\beta$-$V$ iteration. $\gamma$ and $\beta$ are sought first by two separate bisections. In the last step, one seeks for the Lyapunov function $V$.
 
 In the following, we provide some hints to deal with situations where (sub)steps become infeasible.
 
 
-Infeasibility of the first $\gamma$-step in particular is almost always happens if the zero-level set of the Lyapunov derivative is located through or very close to the origin. 
+Infeasibility of the first $\gamma$-step in particular almost always happens if the zero-level set of the Lyapunov derivative is located through or very close to the origin. 
 
-Common reasons for infeasibility of the first $\gamma$-step include:
+Common reasons for the infeasibility of the first $\gamma$-step include:
 
 - Lyapunov equation for linearized dynamics yields no Lyapunov candidate
-    - If the zero-level set of the Lyapunov derivative crosses through the origin, check if origin is an equilibrium, remove numerical artefacts
+    - If the zero-level set of the Lyapunov derivative crosses through the origin, check if origin is an equilibrium, remove numerical artifacts
 - System state is badly scaled
     - If the zero-level set of the Lyapunov derivative is very close to the origin but virtually parallel to one axis, introduce scaling of the state vector.
 - Quasi-convex optimization does not find a feasible $\gamma$-level set
-    - If a feasible $\gamma$-level set exists (e.g., a candidate was found by visual inspection) but is very small, e.g., $10^{-3}$ or smaller for a range of $\gamma$ between $0$ and $100$, quasi-convex optimization algorithms such as gsosopt often fail. In this case, it is necessary to increase the value of the feasible $\gamma$-level set by down-scaling the Lyapunov candidate function. For the first iteration, if computed using the Lyapunov equation, $A^\top P+ PA=-Q$ this can be done by modifying the parameter $Q$ (unity matrix by default)
+    - If a feasible $\gamma$-level set exists (e.g., a candidate was found by visual inspection) but is very small, e.g., $10^{-3}$ or smaller for a range of $\gamma$ between $0$ and $100$, quasi-convex optimization algorithms such as `gsosopt` often fail. In this case, increasing the value of the feasible $\gamma$-level set is necessary by down-scaling the Lyapunov candidate function. For the first iteration, if computed using the Lyapunov equation, $A^\top P+ PA=-Q$ this can be done by modifying the parameter $Q$ (unity matrix by default)
 
 Of course, infeasibility of the first $\gamma$-step can also be due to the reasons for infeasibility of any other $\gamma$-step, as described next.
 
@@ -42,7 +42,7 @@ This might help to identify the constraint(s) that cause the overall problem to 
 
 $$
 \begin{aligned}
-    d^* = \min_{s} \quad & ||s - g(\hat x)||_2 \\
+    d^* = \min_{s} \quad & \|s - g(\hat x)\|_2 \\
      \text{s.t.} \quad & s \in \Sigma[x]
 \end{aligned}
 $$
@@ -60,7 +60,7 @@ In some situation it might be necessary to generate a feasible initial guess for
 
 $$
     \begin{aligned}
-         &\min_{s, x_r \in \Sigma} \quad & ||s - g_n(x_r)||_2 \\
+         &\min_{s, x_r \in \Sigma} \quad & \|s - g_n(x_r)\|_2 \\
         &   \text{s.t.} \quad & s, x_r, g_l\in \Sigma 
     \end{aligned}
 $$
