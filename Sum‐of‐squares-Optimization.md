@@ -1,0 +1,46 @@
+A polynomial sum-of-squares optimization problem takes the form
+
+```math
+\begin{array}{l c r}
+  \min & F(\xi,\pi), & \xi = (\xi_\mathrm{l}, \xi_\mathrm{c}) \\
+  \text{s.t.} & \gamma_\mathrm{lb} \unlhd G_\mathrm{l}(\xi,\pi) \unlhd \gamma_\mathrm{ub}, & G_\mathrm{c}(\xi,\pi) \in \mathcal K_c \\
+  \text{and} & \xi_\mathrm{lb} \unlhd \xi_\mathrm{l} \unlhd \xi_\mathrm{ub}, & \xi_\mathrm{c} \in \mathcal K_x
+\end{array}
+```
+where $F$ is a scalar-valued function, the constraints $G_\mathrm{l}$ and $G_\mathrm{c}$ take polynomial values, and $\unlhd$ denotes a coefficient-wise inequality; $\mathcal K_c$ and $\mathcal K_x$ are convex cones in the space of polynomials. The pairs of polynomials $(\xi_\mathrm{lb}, \gamma_\mathrm{lb})$ denote *lower bounds* and $(\xi_\mathrm{ub}, \gamma_\mathrm{ub})$ denote *upper bounds*.
+
+# Affine interface
+
+A sum-of-squares problem is affine if $F$ is a linear (or quadratic) form in $\xi$ and $G = (G_\mathrm{l}, G_\mathrm{c})$ are affine functions in $\xi$.
+
+```
+S = casos.sossol('S','solver',struct('x',xi,'f',F,'g',G,'p',pi),opts)
+```
+initializes the SOS solver named `'S'` by relaxation to a convex optimization problem using the convex solver `'solver'`. See [Convex optimization](../Convex-Optimization) for supported solvers. Options are provided as structure `opts` including optional fields `opts.Kx` and `opts.Kc` describing, respectively, the cones $\mathcal K_x$ and $\mathcal K_c$. See [Polynomial cones](../Cones#polynomial-cones) for details.
+
+```
+sol = S('lbx',lbx,'ubx',ubx,'lbg',lbg,'ubg',ubg)
+```
+evaluates the SOS solver `S` providing (optional) arguments to describe $\xi_\mathrm{lb}$, $\xi_\mathrm{ub}$ and $\gamma_\mathrm{lb}$, $\gamma_\mathrm{ub}$.
+
+# Quasiconvex interface
+
+A quasiconvex sum-of-squares problems takes the form
+
+```math
+\begin{array}{l c r}
+  \min & \pm t, & \xi = (\xi_\mathrm{l}, \xi_\mathrm{c}) \\
+  \text{s.t.} & \gamma_\mathrm{lb} \unlhd G_\mathrm{l}(t,\xi,\pi) \unlhd \gamma_\mathrm{ub}, & G_\mathrm{c}(t,\xi,\pi) \in \mathcal K_c \\
+  \text{and} & \xi_\mathrm{lb} \unlhd \xi_\mathrm{l} \unlhd \xi_\mathrm{ub}, & \xi_\mathrm{c} \in \mathcal K_x
+\end{array}
+```
+where $t$ enters affinely into $G = (G_\mathrm{l}, G_\mathrm{c})$ and $G(t, \xi, \pi)$ is affine in $\xi$ for any $t \in \mathbb R$. For details on quasiconvex sum-of-squares programming, refer to [[SB2010]](#references).
+
+```
+S = casos.qcsossol('S','bisection',struct('x',xi,'f',±t,'g',G,'p',pi),opts)
+```
+initializes the quasiconvex SOS solver named `'S'` by bisection over convex sum-of-squares optimization problems. The options structure `opts` includes optional fields `opts.Kx` and `opts.Kc` describing $\mathcal K_x$ and $\mathcal K_c$, respectively. See [Polynomial cones](../Cones#polynomial-cones) for details.
+
+# References
+
+[SB2010]: Seiler, P., Balas, G.J.: Quasiconvex sum-of-squares programming. *49th IEEE Conference on Decision and Control*, pp. 3337–3342, Atlanta, GA (2010). [10.1109/CDC.2010.5717672](https://doi.org/10.1109/CDC.2010.5717672).
