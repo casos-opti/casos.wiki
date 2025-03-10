@@ -21,25 +21,40 @@ we need the tuple $\alpha = (2, 4)$ and the coefficient $c_{\alpha}=3$.
 # Indeterminate variables
 CaΣoS distinguishes between *indeterminate* variables (symbols in a polynomial sense) and *symbolic* variables (variables in an optimization sense).
 
-We call
-- $x$ indeterminates
-- $\alpha$ indices/degrees.
-
-> [!NOTE]
-> Polynomials can have symbolic coefficients that can be used as decision variables in optimizations
-
 If for example, we want to solve the optimization problem
 
 ```math
 \begin{equation}
 \begin{aligned}
 \min_{t} \quad & -t \\
-\textrm{s.t.} \quad & x^4 + 10x \geq t\\
+\textrm{s.t.} \quad & \forall x, \, x^4 + 10x \geq t\\
 \end{aligned}
 \end{equation}
 ```
 
-the indeterminate variables $x$ are not decision variables.
+then $x$ is an indeterminate variable (of the polynomial $x^4 + 10x$) while $t$ is an decision variable.
+
+> [!NOTE]
+> Polynomials of type `casos.PS` can have symbolic coefficients that can be used as decision variables in [polynomial optimization](../wiki/sum-of-squares-optimization).
+
+## Syntax for indeterminate variables
+
+```
+casos.Indeterminates('x',n)
+casos.Indeterminates('x','y',...)
+```
+creates a tupel of `n` indeterminate variables; in the second case, `n` corresponds to the number of arguments.
+
+Tupels of indeterminate variables can be converted into polynomials that correspond to vectors of indeterminate variables, and vice-versa. 
+
+## Indeterminate variables in (polynomial) expressions
+Moreover, indeterminate variables can be used in algebraic expressions to define polynomials with constant or symbolic coefficients, e.g.,
+```
+f = [-x(2); x(1) + (x(1)^2 - 1)*x(2)]
+u = K*x
+```
+if `x` is a tuple of indeterminate variables and `K` is a double, `casadi.DM`, or `casadi.SX` matrix of suitable dimensions.
+
 
 
 # Polynomials in CaΣoS
@@ -92,25 +107,8 @@ casos.PD.eye(n)
 ```
 creates a zero-degree polynomial which corresponds to the `n × n` identity matrix.
 
-## Indeterminate variables
 
-```
-casos.Indeterminates('x',n)
-casos.Indeterminates('x','y',...)
-```
-creates a tupel of `n` indeterminate variables; in the second case, `n` corresponds to the number of arguments.
-
-Tupels of indeterminate variables can be converted into polynomials that correspond to vectors of indeterminate variables, and vice-versa. 
-
-## Polynomial expressions
-Moreover, indeterminate variables can be used in algebraic expressions to define polynomials with constant or symbolic coefficients, e.g.,
-```
-f = [-x(2); x(1) + (x(1)^2 - 1)*x(2)]
-u = K*x
-```
-if `x` is a tuple of indeterminate variables and `K` is a double, `casadi.DM`, or `casadi.SX` matrix of suitable dimensions.
-
-### Example
+## Example
 We define
 
 $$
