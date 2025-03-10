@@ -33,6 +33,6 @@
     * [V-s-iteration](https://github.com/iFR-ACSO/casos/wiki/Practical-SOS-Guide#v-s-iteration)
   * [Infeasibility Inspection](https://github.com/iFR-ACSO/casos/wiki/Practical-SOS-Guide#infeasibility-inspection)
   * [Generating an Initial Guess](https://github.com/iFR-ACSO/casos/wiki/Practical-SOS-Guide#generating-an-initial-guess)
-* [12. Transitioning from other toolboxes](../wiki/transitioning)
+* [12. Transitioning from other toolboxes](../wiki/transitioning-from-other-toolboxes)
 
 ![casos](https://github.com/iFR-ACSO/casos/assets/14878869/ec1bd5f4-0fe5-41d4-abe6-518f1afb74ff)
