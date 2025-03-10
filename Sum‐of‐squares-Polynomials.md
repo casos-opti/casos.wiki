@@ -13,7 +13,7 @@ $$
 p(x)=\sum\limits_{\alpha} c_{\alpha}x^{\alpha}=\sum\limits_{\alpha} c_{\alpha}x_{1}^{\alpha_{1}}x_{2}^{\alpha_{2}}\dots x_{n}^{\alpha_{n}}
 $$
 
-as described in detail in [[2. Polynomials]]. We write 
+as described in detail [here](../wiki/polynomials). We write 
 
 $$p(x) \in \mathbb{R}[x].$$
 
