@@ -1,43 +1,45 @@
-# Vector Cones
+Let $X$ be a vector space. A set $K \subseteq X$ is a *convex cone* if and only if
 
-We call the set $K \subseteq \mathbb{R}^n$ *convex cone* if
+1. $x+y \in K$ for every $x,y \in K$ holds
+1. $\lambda x \in K$ for every $\lambda \geq 0$ and $x \in K$
 
-- $x+y \in K$ for every $x,y \in K$ holds
-- $\lambda x \in K$ for every $\lambda \geq 0$ and $x \in K$
-
-This notion is actually surprisingly versatile. 
-
-## First order cone
-The most simple examples of convex cones are linear subspaces of $\mathbb{R}^n$ as they appear in linear programming and even the positive orthant $\mathbb{R}^n_{\geq0}$.
-
-One such first order cone is visualized in the following figure:
+This notion is surprisingly versatile. 
+A very simple cone is visualized in the following figure:
 ![first order cone](figures/cone_2d.png)
 
-## Second Order Cone
-The general $n$-dimensional quadratic cone is defined as the set
+In CaΣoS, all cones have a [shorthand](#cones-in-caσos).
+
+# Vector Cones 
+A vector cone is a set $K \subseteq \mathbb R^n$ for some $n \in \mathbb N$ (the *dimension*).
+
+## First-order Cone
+The most simple examples of convex cones are linear subspaces of $\mathbb{R}^n$ as they appear in linear programming and even the positive orthant $\mathbb{R}^n_{\geq0}$.
+
+## Second-order Cone
+The $n$-dimensional *second-order* (also *quadratic* or *Lorentz*) cone is defined as the set
 
 ```math
 \mathcal{Q}^n = \left\lbrace  x \in \mathbb{R}^n \mid x_1 \geq \sqrt{x_2^2+x_3^2 + \dots + x_n^2 } \right\rbrace.
 ```
 
-In three dimensions, the Second Order Cone (SOC) resembles an ice cream cone as can be seen in the following
+In three dimensions, the second-order cone resembles an ice cream cone, illustrated in the following
 figure of a cone in three variables:
 
 ![second order cone](figures/second_order_cone.png)
 
-
-## Rotated Quadratic Cones
-The $n$-dimensional rotated quadratic cone is defined as
+## Rotated Second-order Cone
+The $n$-dimensional *rotated* second-order (also quadratic or Lorentz) cone is defined as the set
 
 ```math
 \mathcal{Q}_{\text{rot}}^n = \left\lbrace  x \in \mathbb{R}^n \mid 2x_1x_2 \geq x_3^2 + \dots + x_n^2 ,~ x_1,x_2 \geq 0 \right\rbrace .
 ```
 
 # Matrix Cones
+A matrix cone is a subset of the space of symmetric matrices $\mathbb S_n \subset \mathbb R^{n \times n}$ for some $n \in \mathbb N$.
 
-## Cone of Positive Semidefinite Matrices
+## Positive Semidefinite Matrices
 
-One concept that is particularly important to semidefinite programming is the convex cone of all symmetric positive semidefinite matrices (psd) defined as
+One concept that is particularly important to conic programming is the convex cone of all (symmetric) *positive semidefinite* matrices, defined as the set
 
 ```math
 \mathcal{S}^n_+ = \left\lbrace A \in \mathbb{R}^{n \times n} \mid \, A = A^{\top}, \, x^{\top} A x \geq 0 \, \text{ for all } x \in \mathbb{R}^n \right\rbrace
@@ -49,14 +51,14 @@ Consider for example the matrix $M\in\mathbb{S}^2$
 M = \begin{bmatrix}x && y \\ y && z\end{bmatrix}
 ```
 
-which is positive semidefinite for values of $x,y$ and $z$ that lie in the following cone:
+which is positive semidefinite for values of $(x,y,z) \in \mathbb R^3$ that lie in the following cone:
 ![cone of semidefinite symmetric matrices in R^2](figures/semidefinite-matrix-cone.png)
 
-The set of semidefinite matrices is an open convex set, while the set of positive semi-definite is a closed convex set.
+The set of positive semi-definite is a closed convex set.
 
-## Diagonal Dominant Cone
+## Diagonal Dominant Matrices
 
-A symmetric matrix $A=(a_{ij})$ is diagonally dominant (dd) if 
+A symmetric matrix $A=(a_{ij})$ is *diagonally dominant* if 
 
 ```math
 \forall i: a_{ii} \geq \sum_{j\neq i} |a_{ij}|
@@ -64,9 +66,9 @@ A symmetric matrix $A=(a_{ij})$ is diagonally dominant (dd) if
 
 We denote the set of all diagonally dominant matrices as $\mathcal{DD}^n$.
 
-## Scaled Diagonal Dominant Cone
+## Scaled Diagonal Dominant Matrices
 
-A symmetric matrix $A=(a_{ij})$ is scaled diagonally dominant (sdd) if there exists a diagonal matrix $D$, with positive diagonal entries, such that $DAD$ is diagonally dominant.
+A symmetric matrix $A=(a_{ij})$ is *scaled diagonally dominant* if there exists a diagonal matrix $D$, with positive diagonal entries, such that $DAD$ is diagonally dominant.
 
 We denote the set of all scaled diagonally dominant matrices as $\mathcal{SDD}^n$.
 
@@ -79,11 +81,11 @@ A relevant inclusion relationship between the cones of positive semidefinite mat
 
 
 # Polynomial Cones
-TODO
+A polynomial cone is a subset of the space of polynomials $\mathbb R[x]$.
 
-## Cone of Sum of Squares Polynomials
+## Sum-of-Squares Polynomials
 
-A multivariate polynomial $p(x)$ is called sum of squares (SOS) iff it admits a representation as
+A multivariate polynomial $p(x)$ is *sum of squares* (SOS) if and only if it admits a representation
 
 ```math
 p(x) = \sum_{i=1}^m q_i(x)^2
@@ -91,33 +93,33 @@ p(x) = \sum_{i=1}^m q_i(x)^2
 
 where $q_i(x)$ are polynomials. 
 
-Equivalently, a polynomial $p(x)$ is SOS if it can be written as
+Notably, a polynomial $p(x)$ of degree at most $2d$ is SOS if and only if it can be written as
 
 ```math
 p(x) = [x]_d^{\top} Q [x]_d
 ```
 
-where $Q$ is a positive semidefinite matrix and $[x]_d$ is the vector of all monomials of degree at most $d$.
+where $Q$ is a [positive semidefinite matrix](#positive-semidefinite-matrices) and $[x]_d$ is the vector of all monomials of degree at most $d$.
 
 
-## DSOS
+## Diagonally-dominant Sum-of-Squares Polynomials
 
-A polynomial $p(x)$ is called diagonally sum of squares (DSOS) iff it admits a representation as
-
-```math
-p(x) = [x]_d^{\top} Q [x]_d
-```
-
-where $Q$ is a diagonally dominat matrix and $[x]_d$ is the vector of all monomials of degree at most $d$.
-
-## SDSOS
-A polynomial $p(x)$ is called scaled diagonally sum of squares (SDSOS) iff it admits a representation as
+A polynomial $p(x)$ of degree at most $2d$ is *diagonally-dominant sum of squares* (DSOS) if and only if it admits a representation
 
 ```math
 p(x) = [x]_d^{\top} Q [x]_d
 ```
 
-where $Q$ is a scaled diagonally dominat matrix and $[x]_d$ is the vector of all monomials of degree at most $d$.
+where $Q$ is a [diagonally dominant matrix](#diagonal-dominant-matrices) and $[x]_d$ is the vector of all monomials of degree at most $d$.
+
+## Scaled-diagonally-dominant Sum-of-squares Polynomials
+A polynomial $p(x)$ of degree at most $2d$ is *scaled-diagonally-dominant sum of squares* (SDSOS) if and only if it admits a representation
+
+```math
+p(x) = [x]_d^{\top} Q [x]_d
+```
+
+where $Q$ is a [scaled diagonally dominant matrix](#scaled-diagonal-dominant-matrices) and $[x]_d$ is the vector of all monomials of degree at most $d$.
 
 # Conic modeling
 We can use the conic framework to rewrite several typical convex sets in terms of conic quadratic formulations. Here are some examples:
@@ -171,6 +173,24 @@ as
 
 
 # Cones in CaΣoS
+All [conic](../wiki/conic-optimization) and [sum-of-squares](../wiki/sum-of-squares-optimization) optimization interfaces expect the user to specify the cones of decision variables and constraints as structures within the option structure. To that extent, each cone type has a *shorthand*. A structure `K` describing the cones then consists of fields for each cone type to which the parameters describing the cone(s) are assigned. Cones of dimension zero can be omitted.
+
+## Shorthands for cone types
+This list describes the shorthands and parametrization for the cone types described above.
+
+### Shorthands for vector and matrix cones
+- `K.lin` : number of linear constraints; 
+- `K.lor` : vector $(d_1, \ldots, d_k)$ of [second-order (Lorentz)](#second-order-cone) cone dimensions;
+- `K.rot` : vector $(d_1, \ldots, d_k)$ of [rotated second-order (Lorentz)](#rotated-second-order-cone) cone dimensions;
+- `K.sdp` : vector $(s_1, \ldots, s_k)$ of [positive semidefinite matrix](#positive-semidefinite-matrices) cone dimensions, that is, $\mathcal K = \mathbb S_{s_1}^{+} \times \cdots \times \mathbb S_{s_k}^{+}$; the total number of SDP cone constraints is equal to $\sum_i s_i^2$;
+- `K.dd` : vector $(s_1, \ldots, s_k)$ of [diagonal dominant matrix](#diagonal-dominant-matrices) cone dimensions;
+- `K.sdd` : vector $(s_1, \ldots, s_k)$ of [scaled diagonal dominant matrix](scaled-diagonal-dominant-matrices) cone dimensions.
+
+### Shorthands for polynomial cones
+- `K.lin` : number of coefficient-wise constraints;
+- `K.sos` : number of [sum-of-squares](#sum-of-squares-polynomials) constraints;
+- `K.dsos` : number of [diagonally-dominant sum-of-squares](#diagonally-dominant-sum-of-squares-polynomials) constraints;
+- `K.sdsos` : number of [scaled-diagonally-dominant sum-of-squares](#scaled-diagonally-dominant-sum-of-squares-polynomials) constraints.
 
 ## Example
 Consider Problem *[CQ01](https://docs.mosek.com/latest/toolbox/tutorial-cqo-shared.html#example-cqo1)* from the Mosek Documentation:
