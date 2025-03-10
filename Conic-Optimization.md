@@ -1,5 +1,3 @@
-*This page is under construction*
-
 To solve polynomial sum-of-squares optimization problems via semidefinite programming, CaΣoS provides both a high-level and low-level interface for convex optimization. These interfaces extend CasADi's [`qpsol`](https://web.casadi.org/docs/#high-level-interface) and [`conic`](https://web.casadi.org/docs/#low-level-interface) syntax. Several [conic solvers](../wiki#conic-solvers) are supported (but, unlike CasADi, the solvers must be installed separately and be accessible through MATLAB). 
 
 > [!NOTE]
