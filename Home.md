@@ -1,3 +1,5 @@
+[![arXiv](https://img.shields.io/badge/arXiv-2409.18549-00ff00.svg)](https://arxiv.org/abs/2409.18549)
+
 Welcome to the CaΣoS wiki! Here you'll find information about polynomial optimization, sum-of-squares and related cones, and general usage of the software.
 
 ## About CaΣoS
