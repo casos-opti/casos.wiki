@@ -111,7 +111,7 @@ creates a zero-degree polynomial which corresponds to the `n × n` identity matr
 ## Example
 We define
 
-$$
+```math
 A = \begin{bmatrix}
 a_1 && a_3 \\ a_2 && a_4
 \end{bmatrix}
@@ -119,7 +119,7 @@ a_1 && a_3 \\ a_2 && a_4
 x = \begin{bmatrix}
 x_1 \\ x_2 
 \end{bmatrix}
-$$
+```
 
 with 
 ```
