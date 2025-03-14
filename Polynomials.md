@@ -114,7 +114,7 @@ We define
 ```math
 A = \begin{bmatrix}
 a_1 && a_3 \\ a_2 && a_4
-\end{bmatrix}
+\end{bmatrix},
 \quad
 x = \begin{bmatrix}
 x_1 \\ x_2 
