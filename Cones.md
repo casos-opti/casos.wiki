@@ -264,7 +264,7 @@ x_5 \\ x_6 \\ x_3
 \end{bmatrix} \in \mathcal{Q}^3_{\text{rot}}.
 ```
 
-Finally, we need to tell CaΣoS for each column of `sdp.g` which cone should be used. 
+Finally, we need to tell CaΣoS which cone should be used for each column of `sdp.g`. 
 ```
 opts.Kc = struct('lin', 1, 'lor', 3, 'rot', 3);
 ```
