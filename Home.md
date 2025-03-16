@@ -4,8 +4,8 @@ Welcome to the CaΣoS wiki! Here you'll find information about polynomial optimi
 
 CaΣoS aims to bring nonlinear optimization into sum-of-squares programming as well as facilitate the integration of pre-computed polynomials into optimal control solutions. CaΣoS is developed by researchers at the Institute of Flight Mechanics and Controls of the University of Stuttgart and distributed open-source under the GPL-3.0 license.
 
-[![Paper](https://img.shields.io/badge/Paper-2409.18549-green?logo=arxiv&logoColor=red&link=https%3A%2F%2Farxiv.org%2Fabs%2F2409.18549)](https://arxiv.org/abs/2409.18549)
-[![License](https://img.shields.io/badge/License-GPLv3-blue?logo=gnu)](https://github.com/iFR-ACSO/casos?tab=GPL-3.0-1-ov-file#GPL-3.0-1-ov-file)
+[![Paper](https://img.shields.io/badge/Paper-2409.18549-green?logo=arxiv&logoColor=red&style=plastic&link=https%3A%2F%2Farxiv.org%2Fabs%2F2409.18549)](https://arxiv.org/abs/2409.18549)
+[![License](https://img.shields.io/badge/License-GPLv3-blue?logo=gnu&style=plastic)](https://github.com/iFR-ACSO/casos?tab=GPL-3.0-1-ov-file#GPL-3.0-1-ov-file)
 
 ## Getting Started
 
