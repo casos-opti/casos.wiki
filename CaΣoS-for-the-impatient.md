@@ -57,7 +57,9 @@ f = [x(1)^2 + 5*x(2);
     x(1)^3 - 6*x(2)^4];
 fFun = matlabFunction(f);
 
-fPoly = fFun(x(1),x(2))
+% to Casos
+xc = casos.Indeterminates('x',2)
+fPoly = fFun(xc(1),xc(2))
 
 ------------------
     fPoly =
