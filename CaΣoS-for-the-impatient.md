@@ -1,4 +1,4 @@
-# CaΣoS-for-the-impatient
+# CaΣoS for the Impatient
 
 ## Polynomials
 
