@@ -69,3 +69,38 @@ fPoly = fFun(x(1),x(2))
 > [!Tip] Working with indeterminates
 > If you want to work with vectors of indeterminates in an intuitive way, simply define the polynomial
 > `x = casos.PS('x',6)`.
+
+### Higher dimensions and matrices
+Finally, we can even define polynomial matrices with arbitrary degrees and symbolic coefficients. Let us define an indeterminate $x \in \mathbb{R}^2$.
+
+```matlab
+x = casos.Indeterminates('x',2)
+------------------
+    x = 
+
+        (x_1, x_2)
+```
+
+We can now define a generic monomial of degrees from 0 to 2 with
+
+```matlab
+mon = monomials(x,0:2)
+
+------------------
+% Tip for displaying monomial patterns: Turn into polynomial
+
+>> casos.PS(mon)
+
+    ans = 
+        1 + x_1 + x_2 + x_1^2 + x_1*x_2 + x_2^2
+```
+
+Putting it all together we can build a 2x2 symbolic polynomial matrix with monomial degrees 0 to 1 with
+```matlab
+polyMat = casos.PS.sym('c', monomials(x,0:1), [2, 2])
+------------------
+polyMat = 
+
+[(c_0) + (c_1)*x_1 + (c_2)*x_2,   (c_6) + (c_7)*x_1 + (c_8)*x_2]
+[(c_3) + (c_4)*x_1 + (c_5)*x_2, (c_9) + (c_10)*x_1 + (c_11)*x_2]
+```
