@@ -52,8 +52,6 @@ evaluates the conic solver `S` providing (optional) arguments to describe $H$, $
 
 # Examples in CaΣoS
 
-#TODO
-
 ## Semidefinite Program
 Consider [Example 6.7.1](https://docs.mosek.com/latest/toolbox/tutorial-sdo-shared.html#example-sdo1) from the Mosek documentation.
 
