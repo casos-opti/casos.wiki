@@ -3,7 +3,7 @@
 - [Getting started](https://github.com/ifr-acso/casos/wiki#getting-started)
 - Available [conic solvers](https://github.com/ifr-acso/casos/wiki#conic-solvers)
 - Supported [vector, matrix, and polynomial cones](https://github.com/ifr-acso/casos/wiki/cones)
-- Some [practical tipps](https://github.com/ifr-acso/casos/wiki/practical-sos-guide) to sum-of-squares
+- Some [practical tipps](https://github.com/ifr-acso/casos/wiki/practical-sos-guide) for sum-of-squares
 - [Transitioning](https://github.com/ifr-acso/casos/wiki/transitioning-from-other-toolboxes) from other toolboxes
 - Example [code snippets](https://github.com/ifr-acso/casos/wiki#examples)
 
