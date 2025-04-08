@@ -179,7 +179,7 @@ All [conic](../wiki/conic-optimization) and [sum-of-squares](../wiki/sum-of-squa
 This list describes the shorthands and parametrization for the cone types described above.
 
 ### Shorthands for vector and matrix cones
-- `K.lin` : number of linear constraints; 
+- `K.lin` : number of element-wise constraints; 
 - `K.lor` : vector $(d_1, \ldots, d_k)$ of [second-order (Lorentz)](#second-order-cone) cone dimensions;
 - `K.rot` : vector $(d_1, \ldots, d_k)$ of [rotated second-order (Lorentz)](#rotated-second-order-cone) cone dimensions;
 - `K.sdp` : vector $(s_1, \ldots, s_k)$ of [positive semidefinite matrix](#positive-semidefinite-matrices) cone dimensions, that is, $\mathcal K = \mathbb S_{s_1}^{+} \times \cdots \times \mathbb S_{s_k}^{+}$; the total number of SDP cone constraints is equal to $\sum_i s_i^2$;
@@ -205,7 +205,7 @@ Consider Problem *[CQ01](https://docs.mosek.com/latest/toolbox/tutorial-cqo-shar
 \end{align*}
 ```
 
-which can be solved with CaΣoS using the High-level interface (`sdpsol`).
+which can be solved with CaΣoS using the high-level interface (`sdpsol`).
 
 We start off by defining $x\in \mathbb{R}^6$ as a CasADi symbolic variables with 
 
@@ -228,7 +228,7 @@ sdp.g = [
     [x(5); x(6); x(3)]; % In rotated quadratic cone
 ]
 ```
-where we need to define linear constraints first. Note that the right hand side of the linear constraint needs to be added using bounds:
+where we need to define element-wise constraints first. Note that the right hand side of the element-wise constraint needs to be added using bounds:
 ```matlab
 lbg = 1;
 ubg = 1;
