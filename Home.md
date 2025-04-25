@@ -11,7 +11,7 @@ CaΣoS aims to bring nonlinear optimization into sum-of-squares programming as w
 
 The following requirements need to be met in order to use all functionalities of CaΣoS:
 1. Download [CasADi v3.6.x](https://web.casadi.org/get/#body-36) and add it to your Matlab path.
-2. Download and install at least one [solver](#conic-solvers) for semidefinite (conic) programs, and add the solver(s) to the Matlab Path.
+2. Download and install at least one [[solver|home#conic-solvers]] for semidefinite (conic) programs, and add the solver(s) to the Matlab Path.
 3. Add the CaΣoS root folder (the one that contains the directory `+casos`) to your Matlab path.
 
 > [!IMPORTANT]
@@ -34,7 +34,7 @@ CaΣoS provides interfaces to the following conic (semidefinite) solvers:
 
 ## Numerical Examples
 
-Source code for exemplary sum-of-squares optimization problems (convex and nonconvex) can be found in the [`demo`]() folder, including
+Source code for exemplary sum-of-squares optimization problems (convex and nonconvex) can be found in the `demo` folder, including
 
 - polynomial optimization
 - stability analysis
