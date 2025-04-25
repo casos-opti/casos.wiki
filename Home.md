@@ -32,41 +32,12 @@ CaΣoS provides interfaces to the following conic (semidefinite) solvers:
 > - Mosek requires a separate license. [Academic Licenses](https://www.mosek.com/products/academic-licenses/) are available.
 > - Clarabel requires a MATLAB `mex` interface to the Rust implementation, [available here](https://github.com/iFR-ACSO/Clarabel.m).
 
-## Examples
+## Numerical Examples
 
-### Nonnegativity of scalar polynomial
-With `sossol`, CaΣoS can verify nonnegativity of a polynomial. Consider for example
+Source code for exemplary sum-of-squares optimization problems (convex and nonconvex) can be found in the [`demo`]() folder, including
 
-$$
-f(x) = x^4 + 10x.
-$$
+- polynomial optimization
+- stability analysis
+- region-of-attraction estimation
 
-For which $\gamma>0$ is $f(x)+\gamma$ nonnegative?
-This can be checked using polynomial optimization:
-
-```matlab
-% Polynomial optimization.
-
-% indeterminate variable
-x = casos.Indeterminates('x');
-% some polynomial
-f = x^4 + 10*x;
-% scalar decision variable
-g = casos.PS.sym('g');
-
-% define SOS problem:
-%   min g s.t. (f + g) is SOS
-sos = struct('x',g,'f',g,'g',f+g);
-% constraint is scalar SOS cone
-opts = struct('Kc',struct('sos',1));
-
-% solve by relaxation to SDP
-S = casos.sossol('S','sedumi',sos,opts);
-% evaluate
-sol = S();
-
-fprintf('Minimum is %g.\n', full(sol.f))
-```
-
-### Quasiconvex sum-of-squares programming
-TODO: add example (ROA)
+Details on the numerical examples are given on the [[Numerical Examples]] page.
