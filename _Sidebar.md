@@ -1,11 +1,11 @@
 ### Quick links
 
-- [Getting started](https://github.com/ifr-acso/casos/wiki#getting-started)
-- Available [conic solvers](https://github.com/ifr-acso/casos/wiki#conic-solvers)
-- Supported [vector, matrix, and polynomial cones](https://github.com/ifr-acso/casos/wiki/cones)
-- Some [practical tipps](https://github.com/ifr-acso/casos/wiki/practical-sos-guide) for sum-of-squares
-- [Transitioning](https://github.com/ifr-acso/casos/wiki/transitioning-from-other-toolboxes) from other toolboxes
-- Example [code snippets](https://github.com/ifr-acso/casos/wiki#examples)
+- [[Getting started|home#getting-started]]
+- Available [[conic solvers|home#conic-solvers]]
+- Supported [[vector, matrix, and polynomial cones|cones]]
+- Some [[practical tipps|practical-sos-guide]] for sum-of-squares
+- [[Transitioning|transitioning from other toolboxes]] from other toolboxes
+- Example [[code snippets|numerical examples]]
 
 ### Cite us
 
