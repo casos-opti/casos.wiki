@@ -1,1 +1,1 @@
-![casos](https://github.com/iFR-ACSO/casos/assets/14878869/ec1bd5f4-0fe5-41d4-abe6-518f1afb74ff)
+Developed by [iFR](https://www.ifr.uni-stuttgart.de) (University of Stuttgart). Distributed open source ([GPL-3.0](https://github.com/iFR-ACSO/casos#GPL-3.0-1-ov-file)). Preprint [available](https://arxiv.org/abs/2409.18549).
