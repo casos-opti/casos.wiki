@@ -14,9 +14,6 @@ The following requirements need to be met in order to use all functionalities of
 2. Download and install at least one [[solver|home#conic-solvers]] for semidefinite (conic) programs, and add the solver(s) to the Matlab Path.
 3. Add the CaΣoS root folder (the one that contains the directory `+casos`) to your Matlab path.
 
-> [!IMPORTANT]
-> CaΣoS requires CasADi version 3.6.0 or newer.
-
 You can check if CaΣoS is ready to go by running the install script in `utils/install.m`.
 
 ## Conic Solvers
