@@ -2,6 +2,7 @@
 
 - [[Getting started|home#getting-started]]
 - Available [[conic solvers|home#conic-solvers]]
+- Convex and nonconvex [[sum-of-squares optimization|sum‐of‐squares-optimization]]
 - Supported [[vector, matrix, and polynomial cones|cones]]
 - Some [[practical tipps|practical-sos-guide]] for sum-of-squares
 - [[Transitioning|transitioning from other toolboxes]] from other toolboxes
