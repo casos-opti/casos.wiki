@@ -1,0 +1,1 @@
+The **generalized S-procedure** gives sufficient conditions for a [[polynomial|polynomials]] to be nonnegative on a semialgebraic set using [[sum‐of‐squares polynomials]].
