@@ -1,4 +1,4 @@
-Welcome to the CaΣoS wiki! Here you'll find information about [[polynomial optimization]], sum-of-squares and related [[cones]], and general usage of the software.
+Welcome to the CaΣoS wiki! Here you'll find information about [[polynomials]], [[sum-of-squares optimization]], sum-of-squares and related [[cones]], and general usage of the software.
 
 ## About CaΣoS
 
