@@ -17,7 +17,8 @@ K \subseteq \{ x \in \mathbb R^n \mid p(x) \geq 0 \}
 ```
 or, equivalently, $p$ is nonnegative over the set $K$.
 
-The statement of the generalized S-procedure appears in [[Tan2006]](#tan2006) with the name coined prior to that.<sup>[[JFT+2003]](#jft+2003)</sup> A similar, [reverse statement](#reverse-statements) is exploited for optimization of a polynomial cost function over (compact) semialgebraic sets.<sup>[[Las2001]](#las2001),[[Sch2005]](#sch2005)</sup>
+The sufficient condition can equivalently be stated as $p - \sum_{i=1}^N s_i p_i \in \Sigma[x]$. In this form, the statement of the generalized S-procedure appeared in [[Tan2006]](#tan2006) with its name coined prior to that.<sup>[[JFT+2003]](#jft+2003)</sup> A similar, [reverse statement](#reverse-statements) is exploited for optimization of a polynomial cost function over (compact) semialgebraic sets.<sup>[[Las2001]](#las2001),[[Sch2005]](#sch2005)</sup>
+
 
 ### Proof by inequalities
 
