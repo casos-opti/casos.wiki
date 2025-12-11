@@ -1,4 +1,4 @@
-### Polynomial Optimization
+## Polynomial Optimization
 This is a classical use case of sum-of-squares programming. Given a polynomial, say, $f = x^4 + 10x$, we want to find the smallest value $\gamma$ that $f$ on $\mathbb R$ (more precisely, we want to find the largest lower bound). Equivalently, we could ask: What is the smallest value of $\gamma$ such that $f + \gamma$ is nonnegative on $\mathbb R$? If we replace "nonnegative" by [sum-of-squares polynomials], we obtain the optimization problem
 
 $$
@@ -31,5 +31,5 @@ sol = S();
 fprintf('Minimum is %g.\n', full(sol.f))
 ```
 
-### Quasiconvex sum-of-squares programming
+## Quasiconvex sum-of-squares programming
 TODO: add example (ROA)
