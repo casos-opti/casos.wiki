@@ -1,4 +1,4 @@
-Sum-of-squares problems scale rapidly in size due to the combinatorial growth of monomial terms, especially in higher-degree or multi-variable settings. As a result, solving them efficiently requires careful exploitation of problem structure. One effective strategy to mitigate this growth is to use the Newton polytope [1] associated with the polynomial, which allows for a significant reduction in the size of the monomial vector by pruning unnecessary terms based on the geometry of the problem.
+Sum-of-squares problems scale rapidly in size due to the combinatorial growth of monomial terms, especially in higher-degree or multi-variable settings. As a result, solving them efficiently requires careful exploitation of problem structure. One effective strategy to mitigate this growth is to use the Newton polytope<sup>[[SZB2013]](#szb2013)</sup> associated with the polynomial, which allows for a significant reduction in the size of the monomial vector by pruning unnecessary terms based on the geometry of the problem.
 
 Let:
 - $P=[\alpha^{(1)}, \alpha^{(2)}, \ldots , \alpha^{(m)}] \subset \mathbb{N}^n$ be the set of exponent vectors of monomials appearing in the polynomial $p(x)$.
@@ -19,7 +19,7 @@ $$
 If such a hyperplane exists (i.e., the LP is feasible), then $q \notin \mathcal{N}(p)$, and the monomial $x^\zeta$ can be safely discarded.
 If not, then the monomial is retained.
 
---- 
+## Code example
 
 The file `newtonpoly.m` demonstrates how Newton polytope reduction can be applied in practice. The field `opts.newton_solver` controls whether Newton polytope simplification is performed and which solver to use for that task.
 - Setting `opts.newton_solver = 'SOLVER_NAME'` enables polytope-based reduction using a chosen solver, e.g., MOSEK.
@@ -27,6 +27,6 @@ The file `newtonpoly.m` demonstrates how Newton polytope reduction can be applie
 - By default, Newton polytope reduction is enabled and utilizes the same solver specified for the main problem.
 - When using qcsossol, you can also control this via `opts.sossol_options.newton_solver`.
 
----
+## References
 
-[1] P. Seiler, Q. Zheng, and G. Balas, “Simplification Methods for Sum-of-Squares Programs,” Mar. 06, 2013, arXiv: arXiv:1303.0714. Accessed: Mar. 08, 2024. [Online]. Available: http://arxiv.org/abs/1303.0714
+<a name="szb20213"/>[SZB2013]: P. Seiler, Q. Zheng, and G. Balas, “Simplification Methods for Sum-of-Squares Programs,” Mar. 06, 2013, arXiv: [1303.0714](http://arxiv.org/abs/1303.0714).
