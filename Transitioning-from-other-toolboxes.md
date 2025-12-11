@@ -1,9 +1,9 @@
-The following comparison is supposed to ease the transition from other sum-of-squares or general optimization toolboxes to CaΣoS.
+The following comparison is supposed to ease **transitioning from other toolboxes** for sum-of-squares or general optimization to CaΣoS.
 
 > [!NOTE]
 > This section only shows a subset of the CaΣoS interface. For full details, please see the descriptions above.
 
-# SOSOPT
+## SOSOPT
 
 | SOSOPT | Description | CaΣoS |
 |--------|-------------|-------|
