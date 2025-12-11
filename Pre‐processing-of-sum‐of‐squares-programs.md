@@ -29,4 +29,4 @@ The file `newtonpoly.m` demonstrates how Newton polytope reduction can be applie
 
 ## References
 
-<a name="szb20213"/>[SZB2013]: P. Seiler, Q. Zheng, and G. Balas, “Simplification Methods for Sum-of-Squares Programs,” Mar. 06, 2013, arXiv: [1303.0714](http://arxiv.org/abs/1303.0714).
+<a name="szb2013"/>[SZB2013]: P. Seiler, Q. Zheng, and G. Balas, “Simplification Methods for Sum-of-Squares Programs,” Mar. 06, 2013, arXiv: [1303.0714](http://arxiv.org/abs/1303.0714).
