@@ -1,6 +1,6 @@
 *This page is under construction.*
 
-# Syntax for polynomial functions
+## Syntax for polynomial functions
 
 The class `casos.Function` provides functions of which the input and/or output are polynomial expressions.
 
@@ -14,7 +14,7 @@ casos.Function('f',{p1 ... pN},{q1 ... qM},{'a1' ... 'aN'},{'b1' ... 'bM'})
 ```
 creates a function named `'f'` as described above but also assigns names to input and outputs.
 
-## Calling functions
+### Calling functions
 
 Suppose `f` is a `casos.Function` object.
 
@@ -30,6 +30,5 @@ out = f('a1',r1,...,'aN',rN)
 ```
 calls the function `f` with arguments `r1` through `rN` assigned to inputs with names `'a1'` through `'aN'`, respectively. In this case, the functionn call returns a structure with fields `out.b1` through `out.bM` with corresponding output values.
 
-# Polynomials are not functions
-
-# Conversion to CasADi types
+## Polynomials are not functions
+It is important to note that polynomial themselves are *not* functions but mathematical objects. As such, CaΣoS' [[polynomial data types]] can be part of [[optimization problems|sum‐of‐squares optimization]]. For evaluating a polynomial *as* function, the polynomial should first be [[converted to a CasADi function|polynomial data types#conversion-to-casadi-function]].
