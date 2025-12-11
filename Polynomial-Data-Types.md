@@ -2,7 +2,7 @@
 
 The classes `casos.PD` and `casos.PS` implement polynomials of which the coefficients are constant doubles or can be symbolic expressions, respectively.
 
-# Polynomials of degree zero
+## Polynomials of degree zero
 Polynomials of degree zero correspond to constant or symbolic expressions without indeterminate variables.
 
 ```
@@ -30,7 +30,7 @@ casos.PD.eye(n)
 ```
 creates a zero-degree polynomial which corresponds to the `n × n` identity matrix.
 
-# Polynomials with symbolic coefficients
+## Polynomials with symbolic coefficients
 The class `casos.PS` implements polynomials of which the coefficients can be symbolic expressions.
 Unlike indeterminate variables, symbolic polynomials (variables) can be decision variables of an optimization problem. The following syntax creates polynomials which have symbolic variables as coefficients. In all of the following syntaxes, the first argument corresponds to the display name (resp., prefix) for the symbolic coeffcients. See [Casadi's `SX` symbolics](https://web.casadi.org/docs/#the-sx-symbolics) for details.
 
