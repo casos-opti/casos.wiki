@@ -3,7 +3,7 @@ To solve polynomial sum-of-squares optimization problems via semidefinite progra
 > [!NOTE]
 > SeDuMi does not support quadratic cost functions.
 
-# High-level interface
+## High-level interface
 
 The high-level interface solves convex problems of the form
 
@@ -26,7 +26,7 @@ sol = S('lbx',lbx,'ubx',ubx,'cbx',cbx,'lbg',lbg,'ubg',ubg,'cbg',cbg)
 ```
 evaluates the SDP solver `S` providing (optional) arguments to describe $x_\mathrm{lb}$, $x_\mathrm{ub}$, $x_\mathrm{cb}$ and $g_\mathrm{lb}$, $g_\mathrm{ub}$, $g_\mathrm{cb}$.
 
-# Low-level interface
+## Low-level interface
 
 The low-level interface solves conic problems of the form
 
@@ -50,9 +50,9 @@ sol = S('h',h,'g',g,'a',a,'lba',lba,'uba',uba,'cba',cba,'lbx',lbx,'ubx',ubx,'cbx
 evaluates the conic solver `S` providing (optional) arguments to describe $H$, $A$, and $g$ as well as $a_\mathrm{lb}$, $a_\mathrm{ub}$, $a_\mathrm{cb}$ and $x_\mathrm{lb}$, $x_\mathrm{ub}$, $x_\mathrm{cb}$.
 
 
-# Examples in CaΣoS
+## Examples in CaΣoS
 
-## Semidefinite Program
+### Semidefinite Program
 Consider [Example 6.7.1](https://docs.mosek.com/latest/toolbox/tutorial-sdo-shared.html#example-sdo1) from the Mosek documentation.
 
 The problem involves semidefinite and conic constraints with a linear cost function, that is:
@@ -82,7 +82,7 @@ $$
 In CaΣoS, the implementation of this problem is rather straightforward.
 
 #### Decision Variables
-We start off by defining the symbolic decision variables as `casadi.SX` objects with
+We start by defining the symbolic decision variables as `casadi.SX` objects with
 
 ```matlab
 x_bar = casadi.SX.sym('x_bar', 3, 3);
@@ -109,7 +109,7 @@ lbx = -inf(3,1); % no bound -> set to -inf
 ubx = inf(3,1); % no bound -> set to inf
 ```
 
-### Cost and constraints
+#### Cost and constraints
 We define the three matrices (cost function and first two constraints) with
 
 ```matlab
@@ -152,6 +152,7 @@ S = casos.sdpsol('S','mosek',sdp,opts);
 sol = S('lbx',lbx,'ubx',ubx,'lbg',lbg,'ubg',ubg);
 ```
 
+#### Complete code
 The complete code is given by:
 
 ```matlab
