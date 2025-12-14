@@ -13,7 +13,7 @@
 If you use CaΣoS, please [cite](https://github.com/ifr-acso/casos#cite-us) us.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/242a75a8-e0d3-494e-9407-0c217f45ffb2"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/cd16d12d-9bb7-437f-b1e8-21b9190fb43b"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a5a097f1-7528-4618-9fc5-53be348088ee"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/817f2e4d-ffa3-4f09-94af-1b6ccf8a13e7"/>
   <img alt="CaΣoS logo"/>
 </picture>
