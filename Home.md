@@ -1,4 +1,12 @@
-Welcome to the CaΣoS wiki! Here you'll find information about [[polynomials]], [[sum‐of‐squares optimization]], sum-of-squares and related [[cones]], and general usage of the software.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/iFR-ACSO/.github/blob/main/assets/logo-casos-inverted.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/iFR-ACSO/.github/blob/main/assets/logo-casos-trans.png">
+  <img alt="CaΣoS: A nonlinear sum-of-squares optimization suite">
+</picture>
+
+----
+
+Welcome to the **CaΣoS wiki**! Here you'll find information about [[polynomials]], [[sum‐of‐squares optimization]], [[sum‐of‐squares|sum‐of‐squares polynomials]] and related [[cones]], and general usage of the software.
 
 ## About CaΣoS
 
