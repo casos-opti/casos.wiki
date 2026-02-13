@@ -10,7 +10,7 @@
 
 ### Cite us
 
-If you use CaΣoS, please [cite](https://github.com/ifr-acso/casos#cite-us) us.
+If you use CaΣoS, please [cite](https://github.com/ifr-acso/casos#publications) us.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a5a097f1-7528-4618-9fc5-53be348088ee"/>
