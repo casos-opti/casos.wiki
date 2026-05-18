@@ -26,6 +26,9 @@ sol = S('lbx',lbx,'ubx',ubx,'cbx',cbx,'lbg',lbg,'ubg',ubg,'cbg',cbg)
 ```
 evaluates the SDP solver `S` providing (optional) arguments to describe $x_\mathrm{lb}$, $x_\mathrm{ub}$, $x_\mathrm{cb}$ and $g_\mathrm{lb}$, $g_\mathrm{ub}$, $g_\mathrm{cb}$.
 
+> [!NOTE]
+> When using `casos.sdpsol` with Mosek, PSD decision variables must be constrained to the PSD cone on `Kx`, not `Kc`. This is because Mosek expects variables in triangulized (lower-triangular) form, while CaΣoS internally represents them in vectorized form. Symmetry is therefore enforced on `Kx` rather than on `Kc`. For further details, see [Question #126](https://github.com/iFR-OFC/casos/issues/126).
+
 ## Low-level interface
 
 The low-level interface solves conic problems of the form
