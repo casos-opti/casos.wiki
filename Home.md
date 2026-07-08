@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/iFR-ACSO/.github/blob/main/assets/logo-casos-inverted.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/iFR-ACSO/.github/blob/main/assets/logo-casos-trans.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/casos-opti/.github/blob/main/assets/logo-casos-inverted.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/casos-opti/.github/blob/main/assets/logo-casos-trans.png">
   <img alt="CaΣoS: A nonlinear sum-of-squares optimization suite">
 </picture>
 
@@ -12,8 +12,8 @@ Welcome to the **CaΣoS wiki**! Here you'll find information about [[polynomials
 
 CaΣoS brings nonlinear optimization into sum-of-squares programming and facilitates the integration of pre-computed polynomials into optimal control solutions. CaΣoS is developed by researchers at the Institute of Flight Mechanics and Controls of the University of Stuttgart and distributed open-source under the GPL-3.0 license.
 
-[![Paper](https://img.shields.io/badge/Paper-ACC63710.2025.11107794-00629B?logo=ieee&style=plastic)](https://doi.org/10.23919/ACC63710.2025.11107794)
-[![License](https://img.shields.io/badge/License-GPLv3-A42E2B?logo=gnu&style=plastic)](https://github.com/iFR-ACSO/casos?tab=GPL-3.0-1-ov-file#GPL-3.0-1-ov-file)
+[![Paper](https://img.shields.io/badge/Paper-ACC63710.2025.11107794-00629B?logo=ieee&style=plastic)](https://ieeexplore.ieee.org/document/11107794/)
+[![License](https://img.shields.io/badge/License-GPLv3-A42E2B?logo=gnu&style=plastic)](https://github.com/casos-opti/casos?tab=GPL-3.0-1-ov-file#GPL-3.0-1-ov-file)
 
 ## Getting Started
 
@@ -21,8 +21,6 @@ The following requirements need to be met in order to use all functionalities of
 1. Download [CasADi v3.6.x](https://web.casadi.org/get/#body-36) and add it to your Matlab path.
 2. Download and install at least one [[solver|home#conic-solvers]] for semidefinite (conic) programs, and add the solver(s) to the Matlab Path.
 3. Add the CaΣoS root folder (the one that contains the directory `+casos`) to your Matlab path.
-
-You can check if CaΣoS is ready to go by running the install script in `utils/install.m`.
 
 ## Conic Solvers
 
@@ -35,7 +33,7 @@ CaΣoS provides interfaces to the following conic (semidefinite) solvers:
 
 > [!NOTE]
 > - Mosek requires a separate license. [Academic Licenses](https://www.mosek.com/products/academic-licenses/) are available.
-> - Clarabel requires a MATLAB `mex` interface to the Rust implementation, [available here](https://github.com/iFR-ACSO/Clarabel.m).
+> - Clarabel requires a MATLAB `mex` interface to the Rust implementation, [available here](https://github.com/iFR-OFC/Clarabel.m).
 
 ## Numerical Examples
 
