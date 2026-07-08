@@ -1,1 +1,1 @@
-Developed by [iFR](https://www.ifr.uni-stuttgart.de) (University of Stuttgart). Distributed open source ([GPL-3.0](https://github.com/iFR-ACSO/casos#GPL-3.0-1-ov-file)). Preprint [available](https://arxiv.org/abs/2409.18549).
+Developed by [iFR](https://www.ifr.uni-stuttgart.de) (University of Stuttgart). Distributed open source ([GPL-3.0](https://github.com/casos-opti/casos#GPL-3.0-1-ov-file)). Publication [available](https://ieeexplore.ieee.org/document/11107794/).
